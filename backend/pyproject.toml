@@ -1,0 +1,51 @@
+[project]
+name = "catering-outreach-backend"
+version = "0.1.0"
+description = "AI-powered catering lead generation and outreach platform backend"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.111.0",
+    "uvicorn[standard]>=0.30.1",
+    "pydantic>=2.7.4",
+    "pydantic-settings>=2.3.3",
+    "sqlalchemy[asyncio]>=2.0.30",
+    "asyncpg>=0.29.0",
+    "alembic>=1.13.1",
+    "apscheduler>=3.10.4",
+    "httpx>=0.27.0",
+    "openai>=1.30.0",
+    "python-jose[cryptography]>=3.3.0",
+    "passlib[bcrypt]>=1.7.4",
+    "cryptography>=42.0.8",
+    "python-multipart>=0.0.9",
+    "email-validator>=2.0.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.2.2",
+    "pytest-asyncio>=0.23.7",
+    "black>=24.4.2",
+    "ruff>=0.4.8",
+    "mypy>=1.10.0",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+
+[tool.black]
+line-length = 88
+target-version = ['py312']
+
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "UP", "B", "C4", "ARG", "PTH"]
+ignore = []
+fixable = ["ALL"]
+unfixable = []
